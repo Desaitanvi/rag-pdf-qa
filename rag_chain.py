@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
@@ -6,11 +7,17 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough
 from ingest import load_vectorstore
 
-load_dotenv()
+
+# Load .env with explicit path
+load_dotenv(dotenv_path=Path(__file__).parent / ".env", override=True)
+
+groq_key = os.getenv("GROQ_API_KEY")
+print(f"✅ Groq key: {groq_key[:8] if groq_key else 'NOT FOUND'}")
+
 
 def get_llm():
     return ChatGroq(
-        model="llama-3.3-70b-versatile",
+        model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
         api_key=os.getenv("GROQ_API_KEY"),
         temperature=0.1
     )

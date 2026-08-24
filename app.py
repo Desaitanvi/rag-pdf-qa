@@ -64,7 +64,7 @@ with st.sidebar:
     st.markdown("**Stack:**")
     st.markdown("- LangChain + LCEL")
     st.markdown("- ChromaDB (vector store)")
-    st.markdown("- Groq Llama 3.3 70B")
+    st.markdown("- Groq (gpt-oss-120b)")
     st.markdown("- Streamlit")
 
 # ── Chat display ──
